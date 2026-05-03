@@ -1,0 +1,5 @@
+# Project-local Codex config.
+# Codex loads project config only when the project is trusted.
+
+project_doc_fallback_filenames = ["AGENTS.md", "CLAUDE.md"]
+

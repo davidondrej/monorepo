@@ -1,0 +1,58 @@
+version: 1
+
+root: ~/monorepo
+
+mode:
+  generated_files: true
+  symlinks: true
+  global_links: opt_in
+  daemon: false
+
+instructions:
+  source_dir: _shared/instructions
+  generated:
+    agents: AGENTS.md
+    claude: CLAUDE.md
+    soul: SOUL.md
+    tools: TOOLS.md
+    user: USER.md
+    identity: IDENTITY.md
+    heartbeat: HEARTBEAT.md
+    pi_append_system: .pi/APPEND_SYSTEM.md
+
+skills:
+  source_dir: _shared/skills
+  expose:
+    project_agents: .agents/skills
+    project_claude: .claude/skills
+    project_pi: .pi/skills
+    openclaw_workspace: skills
+    global_agents: ~/.agents/skills
+    global_claude: ~/.claude/skills
+
+agents:
+  codex:
+    home: ~/.codex
+    global_instructions: ~/.codex/AGENTS.md
+    project_dir: .codex
+
+  claude:
+    home: ~/.claude
+    global_instructions: ~/.claude/CLAUDE.md
+    project_dir: .claude
+
+  pi:
+    home: ~/.pi/agent
+    global_instructions: ~/.pi/agent/AGENTS.md
+    project_dir: .pi
+
+  hermes:
+    home: ~/.hermes
+    global_identity: ~/.hermes/SOUL.md
+    external_skill_dirs:
+      - ~/.agents/skills
+
+  openclaw:
+    home: ~/.openclaw
+    workspace: ~/monorepo
+

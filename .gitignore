@@ -1,0 +1,24 @@
+.DS_Store
+*.swp
+*.swo
+
+# Local secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.secret
+
+# Agent state that should not be committed
+sessions/
+logs/
+transcripts/
+auth.json
+openclaw.json
+settings.local.json
+CLAUDE.local.md
+
+# Local backup files created by scripts
+*.bak.*
+
